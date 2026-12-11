@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenRouter: give every agent key a daily credit limit — CostWarden</title>
+<meta name="description" content="OpenRouter is the one major provider with a native daily cap per API key. How to set it, the BYOK setting that silently bypasses it, and the limits of a key cap.">
+<link rel="canonical" href="https://costwarden.com/guides/openrouter-daily-key-limit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CostWarden">
+<meta property="og:title" content="OpenRouter: give every agent key a daily credit limit">
+<meta property="og:description" content="OpenRouter is the one major provider with a native daily cap per API key. How to set it, the BYOK setting that silently bypasses it, and the limits of a key cap.">
+<meta property="og:url" content="https://costwarden.com/guides/openrouter-daily-key-limit/">
+<meta property="og:image" content="https://costwarden.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenRouter: give every agent key a daily credit limit">
+<meta name="twitter:description" content="OpenRouter is the one major provider with a native daily cap per API key. How to set it, the BYOK setting that silently bypasses it, and the limits of a key cap.">
+<meta name="twitter:image" content="https://costwarden.com/og.png">
+<style>
+:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--warn:#b97a0e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
+.wrap.wide{max-width:980px}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+nav a{margin-left:14px;color:var(--mut);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--acc)}
+h1{font-size:40px;line-height:1.15;margin:8px 0 12px}
+h2{font-size:24px;margin-top:36px}
+.lede{font-size:19px;color:var(--mut)}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 8px 8px 0}
+.cta.secondary{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
+.card h3{margin-top:0}
+.small{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e6f2ec;color:var(--acc)}
+.pill.warn{background:#f7eedd;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid .card{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+tr.us td{background:#eef7f2}
+.scroll{overflow-x:auto}
+.price{font-size:32px;font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:28px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:13px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.progress{color:var(--mut);font-size:14px}
+.verdict{border-radius:12px;padding:16px 22px;color:#fff}
+.verdict-protected{background:#0e7a4f}.verdict-exposed{background:#b97a0e}.verdict-critical{background:#b02a1e}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+#result{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:20px}
+code{background:#eef0ea;padding:1px 6px;border-radius:5px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenRouter: give every agent key a daily credit limit", "description": "OpenRouter is the one major provider with a native daily cap per API key. How to set it, the BYOK setting that silently bypasses it, and the limits of a key cap.", "url": "https://costwarden.com/guides/openrouter-daily-key-limit/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "CostWarden"}}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+<a class="logo" href="/">🛡 CostWarden</a>
+<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/" aria-current="page">Guides</a><a href="/compare/">Compare</a><a href="/kit/">Guard Kit</a></nav>
+</header>
+
+<h1>OpenRouter: give every agent key a daily credit limit</h1>
+<p class="small">Last checked: 2026-12-11 · Facts follow OpenRouter's <a href="https://openrouter.ai/docs/api_reference/limits">limits documentation</a> and <a href="https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys">guide to capping shared agent keys</a>.</p>
+<h2>The one native daily cap</h2>
+<p>OpenRouter lets every API key have its own credit <strong>limit</strong> with a <strong>reset</strong> of daily, weekly or monthly (daily resets at 00:00 UTC). When a key's spend reaches the limit, its requests fail until the window resets or you raise the limit. It is available on every plan. If you route agents through OpenRouter, this is the first thing to turn on.</p>
+<h2>How to set it</h2>
+<ol>
+<li>Create one key per agent or service, so one runaway loop can't drain everything.</li>
+<li>In the key settings, set a credit limit and choose the <em>Daily</em> reset.</li>
+<li>If you use your own provider keys through OpenRouter (BYOK), switch on <em>Include BYOK usage in limit</em>. It is <strong>off by default</strong> — without it, BYOK usage doesn't count toward the key's limit.</li>
+<li>To manage limits in code, use a management key: <code>PATCH /api/v1/keys/{hash}</code> with <code>limit</code>, <code>limit_reset</code> and <code>include_byok_in_limit</code>.</li>
+</ol>
+<h2>The holes that remain</h2>
+<div class="card">
+<p><strong>Not an exact ceiling.</strong> A request already in flight can finish and take spending past the limit. Leave headroom.</p>
+<p><strong>It only covers OpenRouter.</strong> If the same agent also calls OpenAI or Anthropic directly, those calls fall under those providers' monthly caps.</p>
+<p><strong>No alert before the wall.</strong> A key limit blocks at the cap; it doesn't warn you at 50% or 80%.</p>
+</div>
+<p>The Guard Kit adds 50/80/100% Slack alerts and a cross-provider daily budget, and uses OpenRouter's reversible <code>disabled</code> switch when that budget is hit.</p>
+<div class="card"><h3>Check all your providers at once</h3>
+<p>The free <a href="/audit/">Hard-Limit Audit</a> checks OpenAI, Anthropic and OpenRouter in ~2 minutes. The <a href="/kit/">Guard Kit</a> adds the missing daily brake across all three — running in your own Cloudflare account.</p>
+<p><a class="cta" href="/audit/">Run the free Hard-Limit Audit</a></p></div>
+
+
+<footer>
+<p><a href="/audit/">Hard-Limit Audit</a> · <a href="/calculator/">Cost calculator</a> · <a href="/guides/">Guides</a> · <a href="/compare/">Compare tools</a> · <a href="/kit/">Guard Kit</a></p>
+<p>CostWarden (.com) is not affiliated with any other service of a similar name.</p>
+<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-11. Prices change — always confirm in your provider's dashboard.</p>
+<p>© CostWarden · A static site: no accounts, no tracking of your inputs, no server holding your data.</p>
+</footer>
+</div>
+
+</body>
+</html>

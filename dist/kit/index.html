@@ -3,17 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Guard Kit — a self-hosted AI spend warden — CostWarden</title>
-<meta name="description" content="A self-hosted daily budget guard for OpenAI, Anthropic and OpenRouter. Runs in your Cloudflare account; your keys never leave.">
-<link rel="canonical" href="https://costwarden.com/">
+<title>The Guard Kit — a self-hosted daily AI spend brake — CostWarden</title>
+<meta name="description" content="A self-hosted daily budget brake for OpenAI, Anthropic and OpenRouter. Runs in your Cloudflare account, pauses runaway keys reversibly, $59 once.">
+<link rel="canonical" href="https://costwarden.com/kit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CostWarden">
+<meta property="og:title" content="The Guard Kit — a self-hosted daily AI spend brake">
+<meta property="og:description" content="A self-hosted daily budget brake for OpenAI, Anthropic and OpenRouter. Runs in your Cloudflare account, pauses runaway keys reversibly, $59 once.">
+<meta property="og:url" content="https://costwarden.com/kit/">
+<meta property="og:image" content="https://costwarden.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Guard Kit — a self-hosted daily AI spend brake">
+<meta name="twitter:description" content="A self-hosted daily budget brake for OpenAI, Anthropic and OpenRouter. Runs in your Cloudflare account, pauses runaway keys reversibly, $59 once.">
+<meta name="twitter:image" content="https://costwarden.com/og.png">
 <style>
-:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8}
+:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--warn:#b97a0e}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
-header.site{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
+.wrap.wide{max-width:980px}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
 .logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-nav a{margin-left:16px;color:var(--mut);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--acc)}
+nav a{margin-left:14px;color:var(--mut);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--acc)}
 h1{font-size:40px;line-height:1.15;margin:8px 0 12px}
 h2{font-size:24px;margin-top:36px}
 .lede{font-size:19px;color:var(--mut)}
@@ -22,6 +36,19 @@ h2{font-size:24px;margin-top:36px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
 .card h3{margin-top:0}
 .small{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e6f2ec;color:var(--acc)}
+.pill.warn{background:#f7eedd;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid .card{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+tr.us td{background:#eef7f2}
+.scroll{overflow-x:auto}
+.price{font-size:32px;font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:28px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:13px;color:var(--mut)}
 .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer}
 .opt:hover{border-color:var(--acc)}
@@ -33,42 +60,67 @@ input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radiu
 #result{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:20px}
 code{background:#eef0ea;padding:1px 6px;border-radius:5px}
 </style>
-
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I receive?", "acceptedAnswer": {"@type": "Answer", "text": "Access to the Worker source code, a Deploy to Cloudflare button, a setup guide and the FAQ. You own your copy and can read every line."}}, {"@type": "Question", "name": "What keys does it need, and where do they live?", "acceptedAnswer": {"@type": "Answer", "text": "An OpenAI admin key, an Anthropic admin key and/or an OpenRouter management key — only for the providers you use — plus a Slack webhook. They are stored as encrypted secrets in your own Cloudflare account. CostWarden never sees them."}}, {"@type": "Question", "name": "What does it cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "The Kit is designed to fit Cloudflare's free Workers plan for a check every few minutes. Check Cloudflare's current plan limits for your own account."}}, {"@type": "Question", "name": "How fast does it react?", "acceptedAnswer": {"@type": "Answer", "text": "It checks on a schedule you set (every 5 minutes by default). Providers report usage with a delay, so it is a fast brake, not a wall."}}, {"@type": "Question", "name": "What happens when it pauses a key?", "acceptedAnswer": {"@type": "Answer", "text": "On OpenAI it sets a hard spend limit on the key; on Anthropic and OpenRouter it uses the key's disable switch. All three are reversible. It never deletes a key, and it posts to Slack exactly what it paused and how to undo it."}}, {"@type": "Question", "name": "Is there a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Preorders can be cancelled any time before release for a full refund, and if the Kit doesn't reach 5 preorders in the validation window, every preorder is refunded."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CostWarden Guard Kit", "url": "https://costwarden.com/kit/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloudflare Workers", "description": "Self-hosted daily spend brake for OpenAI, Anthropic and OpenRouter API keys.", "offers": {"@type": "Offer", "price": "59", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://noriyuki2.gumroad.com/l/mtkeg"}}</script>
 </head>
 <body>
 <div class="wrap">
 <header class="site">
 <a class="logo" href="/">🛡 CostWarden</a>
-<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/openai-spending-limit/">Guide</a><a href="/kit/">Guard Kit</a></nav>
+<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/">Guides</a><a href="/compare/">Compare</a><a href="/kit/" aria-current="page">Guard Kit</a></nav>
 </header>
 
-<h1>The Guard Kit</h1>
-<p class="lede">A warden that runs in <em>your</em> Cloudflare account. Your keys never leave your infrastructure — because there is no CostWarden server to send them to.</p>
-<div class="card"><h3>What it does</h3>
-<ul>
-<li>Deploys to your own Cloudflare Worker with a one-click Deploy button (~10 minutes)</li>
-<li>Polls OpenAI, Anthropic and OpenRouter spend on your schedule</li>
-<li>Alerts your Slack at 50% / 80% / 100% of the <strong>daily</strong> budget you set</li>
-<li>At 100%, automatically disables the runaway key where the provider's API allows it — and where it doesn't, sends a maximum-urgency alert instead (no fake promises)</li>
-<li>Configuration is environment variables only. No admin panel, no database, nothing to babysit</li>
-</ul></div>
-<div class="card"><h3>What it deliberately is not</h3>
-<p>Not a hosted SaaS. Not a proxy — it cannot block a single request before it happens, and billing data lags at every provider, so treat it as a fast brake, not a wall. Not an observability platform: no traces, no evals, no dashboards you'll never open.</p></div>
-<p><strong>Price: $59, one-time.</strong> No subscription.</p>
+<p><span class="pill warn">Preorder</span></p>
+<h1>The Guard Kit: a daily AI spend brake that runs in your account</h1>
+<p class="lede">A Cloudflare Worker you deploy in about ten minutes. It checks OpenAI, Anthropic and OpenRouter spend against a <strong>daily</strong> budget, warns your Slack, and pauses the runaway key — without your admin keys ever leaving your Cloudflare account.</p>
+<p><span class="price">$59</span> one-time · no subscription · cancel for a full refund any time before release</p>
 <p><a class="cta" href="https://noriyuki2.gumroad.com/l/mtkeg">Preorder the Guard Kit — $59</a></p>
-<div class="card"><h3>The honest deal</h3>
+<p class="small">Checkout is handled by Gumroad.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Deploy</strong> to your own Cloudflare account with one click.</li>
+<li><strong>Paste keys as secrets:</strong> an admin key per provider you use, and a Slack webhook. They stay in your account.</li>
+<li><strong>Set one number:</strong> your daily budget, across all providers or per provider.</li>
+<li><strong>Sleep.</strong> Every few minutes it reads today's spend. At 50% and 80% it posts to Slack. At 100% it pauses the key that is spending, and tells you how to undo it.</li>
+</ol>
+
+<h2>Why teams choose it over a hosted watcher</h2>
+<div class="grid">
+<div class="card"><h3>No one else holds your admin keys</h3><p>To watch spend and stop a key, a hosted service has to keep your provider admin keys. The Kit runs where your keys already are.</p></div>
+<div class="card"><h3>Daily, across three providers</h3><p>OpenAI and Anthropic caps are monthly. The Kit enforces a daily budget across OpenAI, Anthropic and OpenRouter.</p></div>
+<div class="card"><h3>Reversible brakes only</h3><p>It never deletes a key. OpenAI keys get a hard limit; Anthropic and OpenRouter keys are disabled, and you switch them back on.</p></div>
+<div class="card"><h3>Pay once</h3><p>$59 once vs $108–$228 a year for hosted plans at $9–$19 a month. <a href="/compare/">See the comparison</a>.</p></div>
+</div>
+
+<h2>What it deliberately is not</h2>
+<div class="card">
+<p>Not a hosted SaaS. Not a proxy — it cannot block a single request before it happens, and billing data lags at every provider, so treat it as a fast brake, not a wall. Not an observability platform: no traces, no evals, no dashboards you'll never open. Keep each provider's own hard limit switched on as the outer wall — <a href="/guides/">the guides show how</a>.</p></div>
+
+<h2>The honest deal</h2>
+<div class="card">
 <p><strong>Built only if it validates:</strong> if we don't reach 5 preorders in the validation window, all preorders are refunded and the Kit won't be built.</p>
 <p><strong>Support:</strong> documentation and FAQ only. CostWarden is one person with no maintenance operation — the Kit is designed so it needs none: it runs on your Cloudflare account, on your schedule.</p>
 <p><strong>Updates:</strong> published as releases; taking them is optional and always your choice.</p>
 <p><strong>Refunds:</strong> preorders can be cancelled any time before release for a full refund.</p></div>
+
+<h2>FAQ</h2>
+<div class="card"><h3>What do I receive?</h3><p>Access to the Worker source code, a Deploy to Cloudflare button, a setup guide and the FAQ. You own your copy and can read every line.</p></div>
+<div class="card"><h3>What keys does it need, and where do they live?</h3><p>An OpenAI admin key, an Anthropic admin key and/or an OpenRouter management key — only for the providers you use — plus a Slack webhook. They are stored as encrypted secrets in your own Cloudflare account. CostWarden never sees them.</p></div>
+<div class="card"><h3>What does it cost to run?</h3><p>The Kit is designed to fit Cloudflare&#x27;s free Workers plan for a check every few minutes. Check Cloudflare&#x27;s current plan limits for your own account.</p></div>
+<div class="card"><h3>How fast does it react?</h3><p>It checks on a schedule you set (every 5 minutes by default). Providers report usage with a delay, so it is a fast brake, not a wall.</p></div>
+<div class="card"><h3>What happens when it pauses a key?</h3><p>On OpenAI it sets a hard spend limit on the key; on Anthropic and OpenRouter it uses the key&#x27;s disable switch. All three are reversible. It never deletes a key, and it posts to Slack exactly what it paused and how to undo it.</p></div>
+<div class="card"><h3>Is there a refund?</h3><p>Yes. Preorders can be cancelled any time before release for a full refund, and if the Kit doesn&#x27;t reach 5 preorders in the validation window, every preorder is refunded.</p></div>
+<p><a class="cta" href="https://noriyuki2.gumroad.com/l/mtkeg">Preorder the Guard Kit — $59</a></p>
 <p class="small">Not sure you need it yet? The free <a href="/audit/">Hard-Limit Audit</a> shows you exactly which holes the Kit would close.</p>
 
 
 <footer>
+<p><a href="/audit/">Hard-Limit Audit</a> · <a href="/calculator/">Cost calculator</a> · <a href="/guides/">Guides</a> · <a href="/compare/">Compare tools</a> · <a href="/kit/">Guard Kit</a></p>
 <p>CostWarden (.com) is not affiliated with any other service of a similar name.</p>
-<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-07. Prices change — always confirm in your provider's dashboard.</p>
+<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-11. Prices change — always confirm in your provider's dashboard.</p>
 <p>© CostWarden · A static site: no accounts, no tracking of your inputs, no server holding your data.</p>
 </footer>
 </div>
+
 </body>
 </html>

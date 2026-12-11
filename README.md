@@ -19,7 +19,8 @@ and the generator is a single file the owner can read end to end.
 
 ```
 fetch_data.py   LiteLLM model_prices JSON (MIT) -> data/prices.json (curated models only)
-build_site.py   data/prices.json + page templates -> dist/ (5 static pages)
+build_site.py   data/prices.json + page templates -> dist/ (9 static pages,
+                sitemap.xml, robots.txt, og.png, favicon.svg)
 assets/         vanilla JS: audit-logic.js / calc-logic.js are pure & unit-tested;
                 audit-ui.js / calc-ui.js are thin DOM layers
 tests/          node tests/test_logic.js — audit scoring + calculator math
@@ -32,12 +33,13 @@ tests/          node tests/test_logic.js — audit scoring + calculator math
 - Prices come only from the fetched LiteLLM data file. No LiteLLM
   `enterprise/` code is used anywhere (that directory is commercially
   licensed; the price data file is MIT).
-- Cloudflare Web Analytics beacon is included with a **placeholder
-  token** (`REPLACE_WITH_CLOUDFLARE_WEB_ANALYTICS_TOKEN` in
-  `build_site.py`). Replace it after connecting the site in Cloudflare.
-- The Gumroad preorder button points to a **placeholder URL**
-  (`GUMROAD_PREORDER_URL` in `build_site.py`). Replace after the product
-  exists.
+- Cloudflare Web Analytics: the beacon is added **only when** the
+  `CF_ANALYTICS_TOKEN` environment variable is set at build time (set it
+  as a Cloudflare Pages build variable). No placeholder beacon ships.
+- The Guard Kit preorder button points to the real Gumroad product
+  (`GUMROAD_PREORDER_URL` in `build_site.py`).
+- Competitor and provider facts on /compare/ and /guides/ carry a
+  "last checked" date (`FACTS_CHECKED`). Re-check them roughly monthly.
 
 ## Local build & test
 
@@ -58,8 +60,8 @@ python3 -m http.server -d dist 8000   # preview at http://localhost:8000
    output directory `dist`.
 4. Add the custom domain `costwarden.com` and follow the DNS steps
    Cloudflare shows.
-5. Enable Web Analytics for the domain and replace the placeholder
-   beacon token in `build_site.py`, then rebuild/redeploy.
+5. Enable Web Analytics for the domain, copy its token, and add it as
+   the Pages build variable `CF_ANALYTICS_TOKEN`, then redeploy.
 6. The weekly GitHub Action keeps prices fresh; a push to the repo
    triggers a Pages redeploy automatically.
 

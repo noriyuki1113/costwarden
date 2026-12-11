@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI spend guards compared: KeyBark, BillCurfew, Billfuse, keywatch and CostWarden — CostWarden</title>
+<meta name="description" content="OpenAI, Anthropic and OpenRouter spend-alert tools compared: where each runs, who holds your admin keys, what each can stop, and the price.">
+<link rel="canonical" href="https://costwarden.com/compare/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CostWarden">
+<meta property="og:title" content="AI spend guards compared: KeyBark, BillCurfew, Billfuse, keywatch and CostWarden">
+<meta property="og:description" content="OpenAI, Anthropic and OpenRouter spend-alert tools compared: where each runs, who holds your admin keys, what each can stop, and the price.">
+<meta property="og:url" content="https://costwarden.com/compare/">
+<meta property="og:image" content="https://costwarden.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI spend guards compared: KeyBark, BillCurfew, Billfuse, keywatch and CostWarden">
+<meta name="twitter:description" content="OpenAI, Anthropic and OpenRouter spend-alert tools compared: where each runs, who holds your admin keys, what each can stop, and the price.">
+<meta name="twitter:image" content="https://costwarden.com/og.png">
+<style>
+:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--warn:#b97a0e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
+.wrap.wide{max-width:980px}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+nav a{margin-left:14px;color:var(--mut);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--acc)}
+h1{font-size:40px;line-height:1.15;margin:8px 0 12px}
+h2{font-size:24px;margin-top:36px}
+.lede{font-size:19px;color:var(--mut)}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 8px 8px 0}
+.cta.secondary{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
+.card h3{margin-top:0}
+.small{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e6f2ec;color:var(--acc)}
+.pill.warn{background:#f7eedd;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid .card{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+tr.us td{background:#eef7f2}
+.scroll{overflow-x:auto}
+.price{font-size:32px;font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:28px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:13px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.progress{color:var(--mut);font-size:14px}
+.verdict{border-radius:12px;padding:16px 22px;color:#fff}
+.verdict-protected{background:#0e7a4f}.verdict-exposed{background:#b97a0e}.verdict-critical{background:#b02a1e}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+#result{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:20px}
+code{background:#eef0ea;padding:1px 6px;border-radius:5px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a hosted spend-alert service unsafe?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily — the services above describe protecting the keys they store. It is a trust decision: an OpenAI or Anthropic admin key can read your organization's usage and change its keys. The Guard Kit exists for teams who would rather not make that decision."}}, {"@type": "Question", "name": "Which should I pick if I only use OpenRouter?", "acceptedAnswer": {"@type": "Answer", "text": "Start with OpenRouter's own free daily key limit. Add a watcher only if you want alerts before the wall or a single budget across several providers."}}, {"@type": "Question", "name": "Which should I pick if I want zero setup?", "acceptedAnswer": {"@type": "Answer", "text": "A hosted service with a free tier. The Guard Kit takes about ten minutes to deploy to your own Cloudflare account, and it is a preorder today."}}]}</script>
+</head>
+<body>
+<div class="wrap wide">
+<header class="site">
+<a class="logo" href="/">🛡 CostWarden</a>
+<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/">Guides</a><a href="/compare/" aria-current="page">Compare</a><a href="/kit/">Guard Kit</a></nav>
+</header>
+
+<h1>AI spend guards compared: hosted services, open source and the Guard Kit</h1>
+<p class="lede">There are now many good tools that watch OpenAI, Anthropic and OpenRouter spend. They differ on one thing most comparison tables skip: <strong>who ends up holding your admin keys</strong>.</p>
+<p class="small">Facts are taken from each tool's own site and checked on 2026-12-11. Prices and features change — follow the links before you decide.</p>
+<div class="scroll"><table>
+<tr><th>Tool</th><th>Where it runs / who holds the admin key</th><th>Providers</th><th>Can it stop spend?</th><th>Price</th></tr>
+<tr class="us"><td><a href="/kit/">CostWarden Guard Kit</a><br><span class="pill warn">Preorder</span></td><td>Your own Cloudflare account; no third party holds any key</td><td>OpenAI, Anthropic, OpenRouter</td><td>Automatic, reversible pause at a <strong>daily</strong> budget: key hard limit (OpenAI), key disable (Anthropic, OpenRouter)</td><td><strong>$59 once</strong></td></tr>
+<tr><td><a href="https://keybark.com/" rel="noopener">KeyBark</a></td><td>Hosted service; your keys on their servers</td><td>OpenAI, Anthropic, OpenRouter</td><td>Opt-in kill switch (beta, paid plans)</td><td>Free: 1 key · $12/mo · $29/mo</td></tr>
+<tr><td><a href="https://billcurfew.com/pricing" rel="noopener">BillCurfew</a></td><td>Hosted service; your keys on their servers</td><td>OpenAI, Anthropic, OpenRouter</td><td>Manual kill on all plans; auto-kill on paid (OpenAI key kill deletes the key)</td><td>Free: 1 key · $19/mo · $49/mo</td></tr>
+<tr><td><a href="https://billfuse.dev/" rel="noopener">Billfuse</a></td><td>Hosted service; keys encrypted on their servers</td><td>OpenAI, Anthropic, OpenRouter, Gemini</td><td>Optional auto-pause at a monthly budget</td><td>Free in early access; $9/mo announced</td></tr>
+<tr><td><a href="https://costbrake.com/" rel="noopener">Costbrake</a></td><td>Hosted service; your keys on their servers</td><td>35 cloud and API providers</td><td>Brakes on some providers, each confirmed by an admin</td><td>Free · $12/mo · $39/mo</td></tr>
+<tr><td><a href="https://github.com/Kartik-007/keywatch" rel="noopener">keywatch</a></td><td>Open-source CLI on your machine + hourly GitHub Action</td><td>OpenAI, Anthropic</td><td>Disables a key after you confirm</td><td>Free (MIT)</td></tr>
+<tr><td><a href="/guides/" rel="noopener">Provider-native caps</a></td><td>Built into each provider</td><td>One provider each</td><td>Monthly hard limits (OpenAI, Anthropic); daily per-key limits (OpenRouter)</td><td>Free</td></tr>
+</table></div>
+
+<h2>When the Guard Kit is the better fit</h2>
+<div class="card">
+<ul>
+<li>You don't want a third party holding an admin key that can read your whole organization's usage and change its keys.</li>
+<li>You want a <strong>daily</strong> budget across OpenAI, Anthropic and OpenRouter, not only monthly caps.</li>
+<li>You'd rather pay once than add another $9–$19 monthly subscription.</li>
+<li>You already use Cloudflare, or are happy to use its free Workers plan.</li>
+</ul></div>
+<h2>When something else is the better fit</h2>
+<div class="card">
+<ul>
+<li>You want a dashboard, charts and history — the Guard Kit deliberately has none.</li>
+<li>You need providers beyond OpenAI, Anthropic and OpenRouter — Costbrake covers 35.</li>
+<li>You need to block individual requests before they happen — use a gateway such as LiteLLM.</li>
+<li>You need it working today: the Guard Kit is a preorder, built only if it validates.</li>
+</ul></div>
+
+<h2>FAQ</h2>
+<div class="card"><h3>Is a hosted spend-alert service unsafe?</h3><p>Not necessarily — the services above describe protecting the keys they store. It is a trust decision: an OpenAI or Anthropic admin key can read your organization&#x27;s usage and change its keys. The Guard Kit exists for teams who would rather not make that decision.</p></div>
+<div class="card"><h3>Which should I pick if I only use OpenRouter?</h3><p>Start with OpenRouter&#x27;s own free daily key limit. Add a watcher only if you want alerts before the wall or a single budget across several providers.</p></div>
+<div class="card"><h3>Which should I pick if I want zero setup?</h3><p>A hosted service with a free tier. The Guard Kit takes about ten minutes to deploy to your own Cloudflare account, and it is a preorder today.</p></div>
+<p><a class="cta" href="/kit/">See how the Guard Kit works</a> <a class="cta secondary" href="/audit/">Run the free audit first</a></p>
+
+
+<footer>
+<p><a href="/audit/">Hard-Limit Audit</a> · <a href="/calculator/">Cost calculator</a> · <a href="/guides/">Guides</a> · <a href="/compare/">Compare tools</a> · <a href="/kit/">Guard Kit</a></p>
+<p>CostWarden (.com) is not affiliated with any other service of a similar name.</p>
+<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-11. Prices change — always confirm in your provider's dashboard.</p>
+<p>© CostWarden · A static site: no accounts, no tracking of your inputs, no server holding your data.</p>
+</footer>
+</div>
+
+</body>
+</html>

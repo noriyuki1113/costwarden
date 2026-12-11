@@ -3,17 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stop the $453 overnight bill — CostWarden</title>
-<meta name="description" content="CostWarden checks whether your AI spending limits are actually on — and guards your daily AI budget without ever holding your API keys.">
+<title>Stop the $453 overnight AI bill — CostWarden</title>
+<meta name="description" content="Free 2-minute audit of your OpenAI, Anthropic and OpenRouter spending limits, plus a self-hosted daily spend brake that never holds your API keys.">
 <link rel="canonical" href="https://costwarden.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CostWarden">
+<meta property="og:title" content="Stop the $453 overnight AI bill">
+<meta property="og:description" content="Free 2-minute audit of your OpenAI, Anthropic and OpenRouter spending limits, plus a self-hosted daily spend brake that never holds your API keys.">
+<meta property="og:url" content="https://costwarden.com/">
+<meta property="og:image" content="https://costwarden.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stop the $453 overnight AI bill">
+<meta name="twitter:description" content="Free 2-minute audit of your OpenAI, Anthropic and OpenRouter spending limits, plus a self-hosted daily spend brake that never holds your API keys.">
+<meta name="twitter:image" content="https://costwarden.com/og.png">
 <style>
-:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8}
+:root{--ink:#16211c;--mut:#5a6a62;--acc:#0e7a4f;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--warn:#b97a0e}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
-header.site{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
+.wrap.wide{max-width:980px}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
 .logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-nav a{margin-left:16px;color:var(--mut);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--acc)}
+nav a{margin-left:14px;color:var(--mut);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--acc)}
 h1{font-size:40px;line-height:1.15;margin:8px 0 12px}
 h2{font-size:24px;margin-top:36px}
 .lede{font-size:19px;color:var(--mut)}
@@ -22,6 +36,19 @@ h2{font-size:24px;margin-top:36px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
 .card h3{margin-top:0}
 .small{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e6f2ec;color:var(--acc)}
+.pill.warn{background:#f7eedd;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid .card{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+tr.us td{background:#eef7f2}
+.scroll{overflow-x:auto}
+.price{font-size:32px;font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:28px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:13px;color:var(--mut)}
 .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer}
 .opt:hover{border-color:var(--acc)}
@@ -33,20 +60,27 @@ input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radiu
 #result{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:20px}
 code{background:#eef0ea;padding:1px 6px;border-radius:5px}
 </style>
-
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the same as costwarden.io?", "acceptedAnswer": {"@type": "Answer", "text": "No. CostWarden (.com) is not affiliated with any other service of a similar name. Different product, different people."}}, {"@type": "Question", "name": "Do you store my API keys or audit answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. The audit and calculator run entirely in your browser. The Guard Kit runs in your own Cloudflare account; your keys, including the admin keys it needs, never reach us."}}, {"@type": "Question", "name": "Why not just use a hosted spend-alert service?", "acceptedAnswer": {"@type": "Answer", "text": "Many are good. But to watch spend and disable keys, a hosted service needs your provider admin keys, which can read your whole organization's usage and change its keys. The Guard Kit gives you the same brake without handing those keys to anyone."}}, {"@type": "Question", "name": "What support is included?", "acceptedAnswer": {"@type": "Answer", "text": "Documentation and an FAQ — that's it, by design. CostWarden is run by one person with no maintenance operation, which is exactly why it is built to need none: no servers of ours to go down, nothing of yours on them."}}, {"@type": "Question", "name": "What if the Kit doesn't ship?", "acceptedAnswer": {"@type": "Answer", "text": "The Kit is built only if validation succeeds (5 preorders in the window). If it doesn't reach that bar, all preorders are refunded in full."}}, {"@type": "Question", "name": "Can a watcher actually stop a bill?", "acceptedAnswer": {"@type": "Answer", "text": "Honestly: no outside watcher is a true hard stop, because provider billing data lags. A daily-capped watcher with an automatic brake is an early-warning brake — it turns a $453 night into a $50 lesson. The only true pre-request block is a proxy, and we don't sell one."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CostWarden", "url": "https://costwarden.com/"}</script>
 </head>
 <body>
 <div class="wrap">
 <header class="site">
 <a class="logo" href="/">🛡 CostWarden</a>
-<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/openai-spending-limit/">Guide</a><a href="/kit/">Guard Kit</a></nav>
+<nav><a href="/audit/">Audit</a><a href="/calculator/">Calculator</a><a href="/guides/">Guides</a><a href="/compare/">Compare</a><a href="/kit/">Guard Kit</a></nav>
 </header>
 
 <h1>Stop the $453 overnight bill.</h1>
-<p class="lede">CostWarden checks whether your AI spending limits are actually on — and guards your daily AI budget without ever holding your API keys.</p>
+<p class="lede">Check in 2 minutes whether your OpenAI, Anthropic and OpenRouter spending limits would actually stop a runaway agent — then add a daily brake that runs in your own Cloudflare account, so no one else ever holds your admin keys.</p>
 <p><a class="cta" href="/audit/">Run the free Hard-Limit Audit</a>
-<a class="cta secondary" href="/kit/">Get the Guard Kit — $59 one-time</a></p>
-<p class="small">The audit takes ~2 minutes and runs entirely in your browser. Nothing is sent or stored.</p>
+<a class="cta secondary" href="/kit/">Guard Kit — $59 once, no subscription</a></p>
+<p class="small">The audit runs entirely in your browser. No sign-up, no email, no key. Nothing is sent or stored.</p>
+
+<div class="grid">
+<div class="card"><h3>🔑 Your keys stay yours</h3><p>Hosted watchers need your provider admin keys on their servers. The Guard Kit runs in your Cloudflare account — there is no CostWarden server to send them to.</p></div>
+<div class="card"><h3>📅 A daily cap, not just monthly</h3><p>Provider hard caps for OpenAI and Anthropic are monthly. The Kit adds a daily budget across all three providers.</p></div>
+<div class="card"><h3>↩️ Brakes you can undo</h3><p>The Kit pauses spend with each provider's own reversible switches — it never deletes a key.</p></div>
+<div class="card"><h3>💵 $59 once</h3><p>Hosted alternatives cost $9–$19 a month for similar features. Over a year that's $108–$228.</p></div>
+</div>
 
 <h2>This keeps happening</h2>
 <div class="card"><h3>$453 in one night</h3>
@@ -60,31 +94,34 @@ code{background:#eef0ea;padding:1px 6px;border-radius:5px}
 
 <h2>Why provider limits alone don't save you</h2>
 <div class="card">
-<p><strong>They ship off.</strong> Enforceable hard caps now exist at the major providers — but they are opt-in, and the default state is off.</p>
-<p><strong>They're monthly.</strong> A monthly cap does nothing about tonight: a runaway loop can burn the entire month before breakfast.</p>
-<p><strong>They're coarse.</strong> Org-level totals hide which project, key, or agent is spending — and some workspaces can't be capped at all.</p>
-<p>That's why the free audit exists: it checks the settings you <em>think</em> you have.</p>
+<p><strong>They ship off.</strong> Enforceable hard caps exist at OpenAI (organization, project and API key), Anthropic (organization and workspace) and OpenRouter (per key) — but you have to turn them on.</p>
+<p><strong>Most are monthly.</strong> OpenAI and Anthropic caps reset monthly. A monthly cap does nothing about tonight: a runaway loop can burn the entire month before breakfast. (OpenRouter keys can reset daily — <a href="/guides/openrouter-daily-key-limit/">turn that on</a>.)</p>
+<p><strong>They're per provider.</strong> Each cap only sees its own platform. The uncapped second provider is the usual hole.</p>
+<p>That's why the free audit exists: it checks the settings you <em>think</em> you have, and links the exact page to fix each one.</p>
 </div>
 
 <h2>A warden that never holds your keys</h2>
 <div class="card">
-<p>Most monitoring tools ask you to hand a stranger your API keys and trust their servers. CostWarden's Guard Kit works the other way: it runs <strong>inside your own Cloudflare account</strong>, polls your providers, alerts your Slack at 50/80/100% of your daily budget, and disables a runaway key — while your keys never leave your infrastructure. We sell the kit; you run the warden.</p>
-<p><a href="/kit/">How the Guard Kit works →</a></p>
+<p>Most spend-alert tools ask you to paste an admin key into their dashboard and trust their servers to guard it. CostWarden's Guard Kit works the other way: it runs <strong>inside your own Cloudflare account</strong>, checks your providers on a schedule, alerts your Slack at 50/80/100% of your daily budget, and pauses the runaway key — while your keys never leave your infrastructure. We sell the kit; you run the warden.</p>
+<p><a href="/kit/">How the Guard Kit works →</a> · <a href="/compare/">How it compares to KeyBark, BillCurfew, Billfuse and others →</a></p>
 </div>
 
 <h2>FAQ</h2>
 <div class="card"><h3>Is this the same as costwarden.io?</h3><p>No. CostWarden (.com) is not affiliated with any other service of a similar name. Different product, different people.</p></div>
-<div class="card"><h3>Do you store my API keys or audit answers?</h3><p>No. The audit and calculator run entirely in your browser. The Guard Kit runs in your own Cloudflare account; your keys never reach us.</p></div>
-<div class="card"><h3>What support is included?</h3><p>Documentation and an FAQ — that's it, by design. CostWarden is run by one person with no maintenance operation, which is exactly why it is built to need none: no servers of ours to go down, nothing of yours on them.</p></div>
-<div class="card"><h3>What if the Kit doesn't ship?</h3><p>The Kit is built only if validation succeeds (5 preorders in the window). If it doesn't reach that bar, all preorders are refunded in full.</p></div>
-<div class="card"><h3>Can a watcher actually stop a bill?</h3><p>Honestly: no outside watcher is a true hard stop, because provider billing data lags. A daily-capped watcher with automatic key disabling is an early-warning brake — it turns a $453 night into a $50 lesson. The only true pre-request block is a proxy, and we don't sell one.</p></div>
+<div class="card"><h3>Do you store my API keys or audit answers?</h3><p>No. The audit and calculator run entirely in your browser. The Guard Kit runs in your own Cloudflare account; your keys, including the admin keys it needs, never reach us.</p></div>
+<div class="card"><h3>Why not just use a hosted spend-alert service?</h3><p>Many are good. But to watch spend and disable keys, a hosted service needs your provider admin keys, which can read your whole organization&#x27;s usage and change its keys. The Guard Kit gives you the same brake without handing those keys to anyone.</p></div>
+<div class="card"><h3>What support is included?</h3><p>Documentation and an FAQ — that&#x27;s it, by design. CostWarden is run by one person with no maintenance operation, which is exactly why it is built to need none: no servers of ours to go down, nothing of yours on them.</p></div>
+<div class="card"><h3>What if the Kit doesn&#x27;t ship?</h3><p>The Kit is built only if validation succeeds (5 preorders in the window). If it doesn&#x27;t reach that bar, all preorders are refunded in full.</p></div>
+<div class="card"><h3>Can a watcher actually stop a bill?</h3><p>Honestly: no outside watcher is a true hard stop, because provider billing data lags. A daily-capped watcher with an automatic brake is an early-warning brake — it turns a $453 night into a $50 lesson. The only true pre-request block is a proxy, and we don&#x27;t sell one.</p></div>
 
 
 <footer>
+<p><a href="/audit/">Hard-Limit Audit</a> · <a href="/calculator/">Cost calculator</a> · <a href="/guides/">Guides</a> · <a href="/compare/">Compare tools</a> · <a href="/kit/">Guard Kit</a></p>
 <p>CostWarden (.com) is not affiliated with any other service of a similar name.</p>
-<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-07. Prices change — always confirm in your provider's dashboard.</p>
+<p>Model prices: <a href="https://github.com/BerriAI/litellm">LiteLLM model_prices data</a> (MIT), fetched 2026-12-11. Prices change — always confirm in your provider's dashboard.</p>
 <p>© CostWarden · A static site: no accounts, no tracking of your inputs, no server holding your data.</p>
 </footer>
 </div>
+
 </body>
 </html>

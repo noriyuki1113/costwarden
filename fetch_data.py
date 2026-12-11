@@ -25,16 +25,17 @@ OUT = Path(__file__).parent / "data" / "prices.json"
 # the fetched data (with both input and output prices) are written out.
 CURATED = [
     # OpenAI
-    "gpt-5", "gpt-5-mini", "gpt-5-nano",
-    "gpt-4.1", "gpt-4.1-mini",
-    "gpt-4o", "gpt-4o-mini",
-    "o3", "o4-mini",
+    "gpt-5.5", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano",
+    "gpt-5", "gpt-5-mini",
+    "gpt-4.1", "gpt-4o", "gpt-4o-mini",
     # Anthropic
-    "claude-opus-4-5", "claude-sonnet-4-5", "claude-haiku-4-5",
+    "claude-opus-5-5", "claude-sonnet-5-5",
+    "claude-opus-4-8", "claude-sonnet-4-5", "claude-haiku-4-5",
     # Google
-    "gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite",
+    "gemini-3.1-pro-preview", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+    "gemini-2.5-pro", "gemini-2.5-flash",
     # DeepSeek
-    "deepseek/deepseek-chat", "deepseek/deepseek-reasoner",
+    "deepseek/deepseek-v4-pro", "deepseek/deepseek-v4-flash",
 ]
 
 PROVIDER_LABEL = {
