@@ -18,8 +18,8 @@ Provider spending limits are opt-in and off by default, and most are monthly. A 
 **What you get**
 - A Cloudflare Worker you deploy yourself (one-click deploy from a GitHub repo)
 - Scheduled spend checks against your provider usage/billing APIs
-- A daily cap you set, with Slack alerts at 80% and at the cap
-- Automatic key disable where the provider API supports it; where it doesn't, an immediate high-priority alert instead
+- A daily budget you set, with Slack alerts at 50%, 80% and 100%
+- Automatic, reversible pause of the runaway key at 100% (OpenAI: per-key hard limit; Anthropic and OpenRouter: key disable). It never deletes a key.
 - Setup guide and FAQ (documentation-based support)
 
 **What it is not**

@@ -6,10 +6,10 @@
   var idx = 0;
   var app = document.getElementById("audit-app");
   var DOC_LINKS = {
-    openai: { label: "OpenAI: usage limits & budgets (official docs)", url: "https://platform.openai.com/docs/guides/rate-limits" },
-    anthropic: { label: "Anthropic: rate & spend limits (official docs)", url: "https://docs.claude.com/en/api/rate-limits" },
-    openrouter: { label: "OpenRouter: limits & credits (official docs)", url: "https://openrouter.ai/docs/limits" },
-    agents: { label: "OpenAI: usage limits & budgets (official docs)", url: "https://platform.openai.com/docs/guides/rate-limits" }
+    openai: { label: "How to set OpenAI hard spend limits (org, project and key)", url: "/guides/openai-spending-limit/" },
+    anthropic: { label: "How to set Anthropic organization and workspace spend limits", url: "/guides/anthropic-spend-limit/" },
+    openrouter: { label: "How to give every OpenRouter key a daily limit", url: "/guides/openrouter-daily-key-limit/" },
+    agents: { label: "Spending-limit guides for every provider", url: "/guides/" }
   };
 
   function render() {
@@ -48,7 +48,7 @@
     } else {
       html += "<p>No gaps found. Keep re-checking after any provider changes its billing defaults.</p>";
     }
-    html += '<p>Official reference: <a href="' + doc.url + '" rel="noopener">' + doc.label + "</a></p>";
+    html += '<p>Step-by-step: <a href="' + doc.url + '">' + doc.label + "</a> (each guide links the provider's official docs)</p>";
     html += "<p>Fixing the checklist closes today's holes. The one thing a checklist can't do is watch spend daily and stop a key at 3am — that's what the self-hosted Guard Kit automates.</p>";
     html += '<p><a class="cta" href="/kit/">See the Guard Kit — $59 one-time</a></p>';
     html += '<p class="privacy">This audit ran entirely in your browser. Nothing was sent or stored.</p>';

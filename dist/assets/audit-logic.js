@@ -45,11 +45,11 @@ var AUDIT_QUESTIONS = [
   },
   {
     id: "limit_scope",
-    text: "Is the limit applied per project / workspace, or only as one org-wide total?",
+    text: "Is the limit applied per API key, per project / workspace, or only as one org-wide total?",
     scope: "all",
-    fix: "Add per-project (OpenAI) or per-workspace (Anthropic) limits so one project can't consume the whole org budget.",
+    fix: "Give each agent its own key and cap it: per-key hard limits on OpenAI and OpenRouter, per-workspace limits on Anthropic. One runaway agent then can't consume the whole org budget.",
     options: [
-      { label: "Per project / workspace", value: "per_project", risk: 0 },
+      { label: "Per API key or per project / workspace", value: "per_project", risk: 0 },
       { label: "Org-wide only", value: "org", risk: 1 },
       { label: "No limit, so no scope", value: "none", risk: 2 }
     ]
@@ -58,7 +58,7 @@ var AUDIT_QUESTIONS = [
     id: "daily_cap",
     text: "Do you have any DAILY cap or daily check on AI spend?",
     scope: "all",
-    fix: "A monthly cap alone lets a runaway loop burn the whole month in one night. Add a daily check (even a 5-minute poll of the usage API) or a self-hosted guard.",
+    fix: "A monthly cap alone lets a runaway loop burn the whole month in one night. On OpenRouter, set a daily reset on each key's limit; for OpenAI and Anthropic, add a daily check (even a 5-minute poll of the usage API) or a self-hosted guard.",
     options: [
       { label: "Yes, daily cap or daily automated check", value: "yes", risk: 0 },
       { label: "I eyeball it most days", value: "manual", risk: 1 },
