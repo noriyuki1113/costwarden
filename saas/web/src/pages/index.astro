@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import Statement from '../components/Statement.astro';
+import Calculator from '../components/Calculator';
+import PricingToggle from '../components/PricingToggle';
+import CopyText from '../components/CopyText';
+
+const GMAIL_QUERY = 'invoice OR receipt OR billing OR "renewal"';
+const faqs = [
+  {
+    q: 'Do I need to connect my bank or card?',
+    a: 'No. CostWarden only sees the billing emails you choose to forward. There is nothing to link and no access to request.',
+  },
+  {
+    q: 'What happens to the emails I forward?',
+    a: 'Each email is read once to pull out the vendor, amount, currency, billing cycle, renewal date and cancel link. The body and attachments are discarded right after. We never store them.',
+  },
+  {
+    q: 'What if a non-billing email gets forwarded?',
+    a: 'It is read, recognized as not a bill, and dropped. Nothing about it is saved.',
+  },
+  {
+    q: 'Does it work with Outlook, Fastmail or iCloud?',
+    a: 'Yes. Any mail service that can forward with a rule works. Gmail asks for a confirmation first; CostWarden passes that confirmation straight to your inbox so setup doesn’t stall.',
+  },
+  {
+    q: 'Can I import old invoices?',
+    a: 'Yes. After you sign in, paste an email or upload .eml files and your dashboard fills in on day one.',
+  },
+];
+---
+<Base
+  title="CostWarden: catch SaaS price hikes and renewals by forwarding your invoices"
+  description="Forward billing emails to your CostWarden address. Get Slack or email alerts 14 and 3 days before annual renewals, and the moment a vendor raises its price by 15% or more. No bank linking."
+>
+  <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+    <a href="/" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
+      <img src="/favicon.svg" alt="" width="26" height="26" />CostWarden
+    </a>
+    <nav class="flex items-center gap-5 text-[15px]" aria-label="Main">
+      <a href="#how" class="hidden hover:underline sm:inline">How it works</a>
+      <a href="#calculator" class="hidden hover:underline sm:inline">Calculator</a>
+      <a href="#pricing" class="hidden hover:underline sm:inline">Pricing</a>
+      <a href="/app" class="btn-quiet">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-16">
+      <div>
+        <h1 class="max-w-[16ch] text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-6xl">
+          Forward your invoices. We’ll catch the price hikes.
+        </h1>
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">
+          CostWarden reads the billing emails you forward and warns you before annual renewals and whenever a vendor quietly raises its price.
+          No bank login, no card linking, and the email itself is deleted as soon as it’s read.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/app" class="btn text-base">Start 14-day free trial</a>
+          <a href="#calculator" class="font-semibold underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink">See what you’re losing</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">No card needed to start. Built for solo developers, freelancers and small agencies.</p>
+      </div>
+      <Statement />
+    </section>
+
+    <section id="how" class="border-y border-rule bg-sheet">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <h2 class="max-w-[22ch] text-3xl font-extrabold tracking-tight sm:text-4xl">Set it up once in about two minutes.</h2>
+        <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 [&>li]:min-w-0">
+          <li>
+            <p class="num text-5xl font-extrabold text-rule" aria-hidden="true">1</p>
+            <h3 class="mt-2 text-xl font-semibold">Get your billing address</h3>
+            <p class="mt-2 leading-relaxed text-muted">Sign in with your email. You get a private address like <span class="font-semibold text-ink">k7mq2xpa@bills.costwarden.com</span> that only accepts mail for you.</p>
+          </li>
+          <li>
+            <p class="num text-5xl font-extrabold text-rule" aria-hidden="true">2</p>
+            <h3 class="mt-2 text-xl font-semibold">Add one forwarding filter</h3>
+            <p class="mt-2 leading-relaxed text-muted">In Gmail or Outlook, forward messages that match this search. It takes about a minute.</p>
+            <CopyText client:visible value={GMAIL_QUERY} label="Gmail search query" className="mt-3" />
+          </li>
+          <li>
+            <p class="num text-5xl font-extrabold text-rule" aria-hidden="true">3</p>
+            <h3 class="mt-2 text-xl font-semibold">Get warned in time</h3>
+            <p class="mt-2 leading-relaxed text-muted">A Slack or email alert <span class="font-semibold text-ink">14 and 3 days before</span> each annual renewal, and the moment a vendor raises your price by <span class="font-semibold text-ink">15% or more</span>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="calculator" class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">What are forgotten subscriptions costing you?</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Put in rough numbers. The estimate updates as you type, and every assumption is one you can change.</p>
+      </div>
+      <div class="mt-12">
+        <Calculator client:visible />
+      </div>
+    </section>
+
+    <section class="border-y border-rule bg-sheet">
+      <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">What we keep, and what we throw away.</h2>
+          <p class="mt-4 leading-relaxed text-muted">You decide which emails reach us. Each one is read once to pull out a few facts, then the email is discarded.</p>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div>
+            <h3 class="font-semibold">Saved</h3>
+            <ul class="mt-3 space-y-2 border-t border-rule pt-3 leading-relaxed">
+              <li>Vendor name and category</li>
+              <li>Amount and currency</li>
+              <li>Billing cycle and next renewal date</li>
+              <li>Link to manage or cancel</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold">Never stored</h3>
+            <ul class="mt-3 space-y-2 border-t border-rule pt-3 leading-relaxed text-muted">
+              <li>The email body</li>
+              <li>Attachments and PDFs</li>
+              <li>Bank or card details</li>
+              <li>Anything from emails that aren’t bills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <div class="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-start">
+        <div class="max-w-xl">
+          <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">One plan. Everything included.</h2>
+          <p class="mt-4 text-lg leading-relaxed text-muted">Catching one annual renewal you meant to cancel usually covers the year.</p>
+          <ul class="mt-8 space-y-3 leading-relaxed">
+            <li>Unlimited forwarded invoices and vendors</li>
+            <li>Renewal alerts 14 and 3 days ahead</li>
+            <li>Price-hike alerts at 15% or more</li>
+            <li>Slack and email notifications</li>
+            <li>Import past invoices by paste or .eml upload</li>
+          </ul>
+        </div>
+        <div class="rounded-md border border-rule bg-sheet p-7">
+          <PricingToggle client:visible />
+          <a href="/app" class="btn mt-7 w-full">Start 14-day free trial</a>
+          <p class="mt-3 text-sm text-muted">No card for the trial. Add one only if you decide to keep it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-rule bg-sheet">
+      <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8">
+        <h2 class="text-3xl font-extrabold tracking-tight">Questions</h2>
+        <div class="mt-8 divide-y divide-rule border-y border-rule">
+          {faqs.map((f) => (
+            <details class="group py-4">
+              <summary class="cursor-pointer list-none text-lg font-semibold marker:hidden">
+                <span class="flex items-center justify-between gap-6">{f.q}<span class="text-2xl font-normal text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span></span>
+              </summary>
+              <p class="mt-3 max-w-[62ch] leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-muted sm:px-8">
+    <p>© {new Date().getFullYear()} CostWarden</p>
+    <p>Questions: <a class="underline" href="mailto:hello@costwarden.com">hello@costwarden.com</a></p>
+  </footer>
+</Base>

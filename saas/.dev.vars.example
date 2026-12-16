@@ -1,0 +1,21 @@
+# Copy to .dev.vars for `wrangler dev`. In production use `wrangler secret put <NAME>`.
+
+# Local overrides of [vars] in wrangler.toml
+APP_URL=http://localhost:4321
+
+# Random 32+ byte string; signs the session cookie (HMAC-SHA256). e.g. `openssl rand -hex 32`
+SESSION_SECRET=
+
+# Any OpenAI-compatible Chat Completions endpoint that supports response_format json_schema
+LLM_API_URL=https://api.openai.com/v1/chat/completions
+LLM_API_KEY=
+LLM_MODEL=gpt-4o-mini
+
+# Resend (magic links + alerts). Leave empty locally: emails are printed to the wrangler console instead.
+RESEND_API_KEY=
+
+# Stripe — one product, two prices ($15/month, $120/year)
+STRIPE_SECRET_KEY=sk_test_
+STRIPE_WEBHOOK_SECRET=whsec_
+STRIPE_PRICE_MONTHLY=price_
+STRIPE_PRICE_YEARLY=price_

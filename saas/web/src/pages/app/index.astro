@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dashboard from '../../components/dashboard/Dashboard';
+---
+<Base title="Dashboard · CostWarden" description="Your subscriptions, renewals and price changes." noindex>
+  <Dashboard client:only="react" />
+  <noscript><p class="p-8">The dashboard needs JavaScript.</p></noscript>
+</Base>

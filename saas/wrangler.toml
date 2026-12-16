@@ -1,0 +1,34 @@
+# CostWarden API + email ingestion + daily cron (Cloudflare Worker).
+# The Astro site in ./web is deployed separately to Cloudflare Pages; this Worker
+# is mounted on the same hostname under /api/* so session cookies stay first-party.
+name = "costwarden-api"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+# Same-origin API: Pages serves costwarden.com, this Worker owns costwarden.com/api/*.
+routes = [
+  { pattern = "costwarden.com/api/*", zone_name = "costwarden.com" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "costwarden"
+database_id = "00000000-0000-0000-0000-000000000000" # replace with `wrangler d1 create costwarden` output
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 0 * * *"] # daily at 00:00 UTC — renewal reminders
+
+[vars]
+APP_URL = "https://costwarden.com"
+FORWARDING_DOMAIN = "bills.costwarden.com"
+MAIL_FROM = "CostWarden <alerts@costwarden.com>"
+LLM_API_URL = "https://api.openai.com/v1/chat/completions"
+LLM_MODEL = "gpt-4o-mini"
+
+[observability]
+enabled = true
+
+# Secrets (set with `wrangler secret put NAME`; see .dev.vars.example):
+#   SESSION_SECRET, LLM_API_KEY, RESEND_API_KEY,
+#   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_MONTHLY, STRIPE_PRICE_YEARLY

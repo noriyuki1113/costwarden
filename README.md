@@ -1,5 +1,9 @@
 # CostWarden — Phase 0 static site
 
+> **Phase 1 (SaaS MVP) lives in [`saas/`](saas/README.md):** forward-your-invoices renewal &
+> price-hike monitor on Cloudflare Workers + D1 + Pages. The Phase 0 site below is unchanged
+> and stays live until the Pages build is switched to `saas/` (see saas/README.md → Deploy).
+
 Validation site for [costwarden.com](https://costwarden.com): a free
 Hard-Limit Audit, an API cost calculator, one guide, and the Guard Kit
 preorder page. Design: `~/workspace/costwarden_blueprint.md` ·

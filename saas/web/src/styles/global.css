@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource/schibsted-grotesk/400.css";
+@import "@fontsource/schibsted-grotesk/600.css";
+@import "@fontsource/schibsted-grotesk/800.css";
+
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #eef3ef;
+  --color-sheet: #fbfdfb;
+  --color-ink: #1f2a2e;
+  --color-muted: #55666b;
+  --color-rule: #c9d6ce;
+  --color-marker: #ffe45c;
+  --color-saved: #2f7d5b;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); font-feature-settings: "tnum" 0; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: var(--color-marker); }
+}
+
+@layer components {
+  /* Highlighter stroke: slightly ragged, sits behind text like a real marker. */
+  .marker {
+    /* Extends past the text by .2em each side so first/last letters are fully covered. */
+    padding: 0 0.2em;
+    margin: 0 -0.2em;
+    background-image: linear-gradient(100deg, transparent 0, var(--color-marker) 0.12em, var(--color-marker) calc(100% - 0.1em), transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 78%;
+    background-position: 0 60%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 4px; padding: 0.7rem 1.15rem; font-weight: 600; line-height: 1.2;
+    background: var(--color-ink); color: var(--color-sheet); transition: background-color 120ms;
+  }
+  .btn:hover { background: #33454a; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-quiet {
+    display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 4px; padding: 0.45rem 0.75rem;
+    font-weight: 600; border: 1px solid var(--color-rule); background: var(--color-sheet); color: var(--color-ink);
+  }
+  .btn-quiet:hover { border-color: var(--color-ink); }
+  .field {
+    width: 100%; border: 1px solid var(--color-rule); background: #fff; border-radius: 4px; padding: 0.65rem 0.8rem; color: var(--color-ink);
+  }
+  .field:focus { outline: 3px solid var(--color-marker); outline-offset: 0; border-color: var(--color-ink); }
+}
+
+@keyframes swipe { from { background-size: 0% 78%; } to { background-size: 100% 78%; } }
+.marker-swipe { animation: swipe 900ms cubic-bezier(.6,.05,.3,1) 500ms both; }
+@media (prefers-reduced-motion: reduce) { .marker-swipe { animation: none; } }
