@@ -27,7 +27,7 @@ Provider spending limits are opt-in and off by default, and most are monthly. A 
 - Not an observability platform or analytics dashboard
 
 **Honest preorder terms**
-This is a preorder to validate demand. If we don't reach 5 preorders in the validation window (two weeks from launch), all preorders are refunded in full and the Kit won't be built. Preorders can be cancelled for a full refund any time before release.
+This is a preorder to validate demand. If we don't reach 5 preorders by January 31, 2027, all preorders are refunded in full and the Kit won't be built. Preorders can be cancelled for a full refund any time before release.
 
 **Support**
 Documentation and FAQ only, stated plainly: this is a solo-built, self-hosted tool. Updates are published as GitHub releases you can pull in at your own pace.
