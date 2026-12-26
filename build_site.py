@@ -24,8 +24,10 @@ SITE = "https://costwarden.com"
 # with a fake token records nothing and looks like zero traffic.
 CF_ANALYTICS_TOKEN = os.environ.get("CF_ANALYTICS_TOKEN", "").strip()
 
-# The Gumroad preorder product (owner's account).
-GUMROAD_PREORDER_URL = "https://noriyuki2.gumroad.com/l/mtkeg"
+# The Gumroad preorder product (owner's account). Use the store-neutral
+# gumroad.com/l/ form: it redirects to the current store, so renaming the
+# store (noriyuki2 -> japanfactorysignals) no longer breaks the button.
+GUMROAD_PREORDER_URL = "https://gumroad.com/l/mtkeg"
 
 # Date the competitor and provider facts on the site were last checked.
 FACTS_CHECKED = "2026-12-11"
