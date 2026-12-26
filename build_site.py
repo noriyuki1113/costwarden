@@ -526,7 +526,7 @@ KIT_FAQ = [
     ("What happens when it pauses a key?",
      "On OpenAI it sets a hard spend limit on the key; on Anthropic and OpenRouter it uses the key's disable switch. All three are reversible. It never deletes a key, and it posts to Slack exactly what it paused and how to undo it."),
     ("Is there a refund?",
-     "Yes. Preorders can be cancelled any time before release for a full refund, and if the Kit doesn't reach 5 preorders in the validation window, every preorder is refunded."),
+     "Yes. Preorders can be cancelled any time before release for a full refund, and if the Kit doesn't reach 5 preorders by January 31, 2027, every preorder is refunded."),
 ]
 
 
@@ -561,7 +561,7 @@ def kit_page(fetched: str) -> str:
 
 <h2>The honest deal</h2>
 <div class="card">
-<p><strong>Built only if it validates:</strong> if we don't reach 5 preorders in the validation window, all preorders are refunded and the Kit won't be built.</p>
+<p><strong>Built only if it validates:</strong> if we don't reach 5 preorders by January 31, 2027, all preorders are refunded and the Kit won't be built.</p>
 <p><strong>Support:</strong> documentation and FAQ only. CostWarden is one person with no maintenance operation — the Kit is designed so it needs none: it runs on your Cloudflare account, on your schedule.</p>
 <p><strong>Updates:</strong> published as releases; taking them is optional and always your choice.</p>
 <p><strong>Refunds:</strong> preorders can be cancelled any time before release for a full refund.</p></div>
